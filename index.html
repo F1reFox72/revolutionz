@@ -332,7 +332,7 @@ footer.site .wrap { display: flex; justify-content: space-between; gap: 16px; fl
       <a class="tile big" href="#store">
         <canvas class="ico" width="12" height="12" data-icon="chest" aria-hidden="true"></canvas>
         <h3>Магазин</h3>
-        <p>Рангове и ключове за кутии. Conqueror и Legendary се печелят само в играта.</p>
+        <p>Рангове, ключове, любимци и екстри. Conqueror ключът се печели само в играта.</p>
       </a>
       <a class="tile vote" href="#vote">
         <canvas class="ico" width="12" height="12" data-icon="star" aria-hidden="true"></canvas>
@@ -414,6 +414,7 @@ footer.site .wrap { display: flex; justify-content: space-between; gap: 16px; fl
         <button type="button" aria-pressed="false" data-cat="ranks">Рангове</button>
         <button type="button" aria-pressed="false" data-cat="keys">Ключове</button>
         <button type="button" aria-pressed="false" data-cat="pets">Любимци</button>
+        <button type="button" aria-pressed="false" data-cat="extras">Екстри</button>
       </div>
     </div>
 
@@ -430,7 +431,7 @@ footer.site .wrap { display: flex; justify-content: space-between; gap: 16px; fl
       <h2>Ключове за кутии <small>отварят се на спавна</small></h2>
       <div class="cards" id="key-cards"></div>
       <div class="earned-only">Не се продават, само в играта:
-        <span class="chip">Vote · гласуване</span><span class="chip">Event · ивенти</span><span class="chip">Koth · KOTH</span><span class="chip">Conqueror</span><span class="chip">Legendary</span>
+        <span class="chip">Vote · гласуване</span><span class="chip">Event · ивенти</span><span class="chip">Koth · KOTH</span><span class="chip">Conqueror</span>
       </div>
     </section>
     <div style="height:40px"></div>
@@ -518,6 +519,8 @@ const KEYS = [
     desc: "Дървета, руди, sniffer яйце, златни ябълки." },
   { id: "inferno", name: "Inferno", tier: "--blood", color: "#e2562a", price: 2.50, pack: 6.00,
     desc: "Blaze, netherite scrap, шаблон за netherite." },
+  { id: "legendary", name: "Legendary", tier: "--gold", color: "#f2b632", price: 9.00, pack: 22.00, legend: true,
+    desc: "Най-рядката кутия: легендарни оръжия, диамантени сетове, любимци и тагове." },
   /* Conqueror и Legendary – временно не се продават (само в играта)
   { id: "conqueror", name: "Conqueror", tier: "--vanguard", color: "#d9b23a", price: 5.00, pack: 12.00,
     desc: "Emperor's и King's броня, elytra, dragon egg." },
@@ -540,12 +543,27 @@ const PETS = [
     desc: "Двата любимеца заедно, по-изгодно.",
     perks: ["<b>Делфин</b> и <b>Феникс</b> завинаги", "Извикваш, когото искаш, с <b>/lyubimci</b>", "Спестяваш <b>€1.00</b>"] }
 ];
+// Екстри: удобства, без да е pay-to-win
+const EXTRAS = [
+  { id: "fly30", name: "Fly за 30 дни", tier: "--vanguard", icon: "fly", price: 6.00, tag: "ЕКСТРА", note: "30 дни",
+    desc: "Летиш с /fly, без да имаш ранг Patrician.",
+    perks: ["<b>/fly</b> навсякъде в survival", "Ако го купиш пак, <b>+30 дни</b> към оставащото", "Не работи по време на битка"] },
+  { id: "gobslot", name: "+1 слот за гоблин", tier: "--artisan", icon: "goblin", price: 5.00, tag: "ЕКСТРА", hot: true, note: "завинаги",
+    desc: "Един гоблин повече от лимита на ранга ти.",
+    perks: ["Напр. Artisan <b>3 → 4</b> гоблина", "Важи <b>завинаги</b>", "Остава и когато вдигнеш ранга си"] },
+  { id: "customtag", name: "Собствен таг", tier: "--blood", icon: "tag", price: 4.00, tag: "ЕКСТРА", note: "завинаги",
+    desc: "Таг до името ти, който си измисляш сам.",
+    perks: ["До <b>12 символа</b>, цвят по избор", "След покупката пиши <b>тикет в Discord</b>", "Готов до <b>24 часа</b>"] }
+];
 const PET_ICONS = {
+  fly: { rows: ["..........W.",".........WW.","........WWL.",".......WWL..","......WWL...",".....WWL....","....WWL.....","...WWL......","..WWL.......","..WL........",".L..........","L..........."], pal: { W: "#f4f1ea", L: "#9fb4c7" } },
+  goblin: { rows: ["............","..GG....GG..","..GGGGGGGG..","...GGGGGG...","..GGGGGGGG..","..GEGGGGEG..","..GGGGGGGG..","..GGTTTTGG..","...GGGGGG...","....BBBB....","...BBBBBB...","............"], pal: { G: "#6ab04c", E: "#0e0c0b", T: "#f4f1ea", B: "#8b5a2b" } },
+  tag: { rows: ["............","...YYYYYYY..","..YYYYYYYYY.",".YY.YYYYYYY.",".Y...YYYYYY.",".YY.YYYYYYY.","..YYYYYYYYY.","...YYYYYYY..","....Y.......",".....Y......","......Y.....","............"], pal: { Y: "#f2b632" } },
   dolphin: { rows: ["............","......B.....",".....BB.....","...BBBBBB...","..BBBBBBBBB.",".BBEBBBBBBBB","BBBBBBBBB..B",".LLLLLBBB...","..LLLLBB....","....B.BB....","......B.....","............"], pal: { B: "#4f8fbf", L: "#cfe3f2", E: "#0e0c0b" } },
   phoenix: { rows: ["O....YY....O","OO..YYYY..OO",".OO.YRRY.OO.",".OOORRRROOO.","..ORRRRRRO..","...RRRRRR...","....RRRR....","....ORRO....","...O.YY.O...","..O..YY..O..",".....Y.Y....","............"], pal: { R: "#e0392b", O: "#f07a26", Y: "#f2b632" } },
   bundle: { rows: [".....YY.....",".....YY.....","....YYYY....","YYYYYYYYYYYY",".YYYYYYYYYY.","..YYYYYYYY..","...YYYYYY...","..YYYYYYYY..","..YYY..YYY..",".YYY....YYY.",".YY......YY.","............"], pal: { Y: "#f2b632" } }
 };
-const PKG = { pet_dolphin: null, pet_phoenix: null, pet_bundle: null, artisan: 7810571, vanguard: 7810573, patrician: 7810577, mythic: 7810579, nature: [7810587, 7810588], inferno: [7810589, 7810593] };
+const PKG = { pet_dolphin: 7825769, pet_phoenix: 7825771, pet_bundle: 7825875, legendary: [7825763, 7825764], fly30: 7825765, gobslot: 7825766, customtag: 7825768, artisan: 7810571, vanguard: 7810573, patrician: 7810577, mythic: 7810579, nature: [7810587, 7810588], inferno: [7810589, 7810593] };
 
 const euro = n => "€" + n.toFixed(2);
 
@@ -726,6 +744,12 @@ function petCard(p) {
   anchor.after(sec);
   const petBox = sec.querySelector("#pet-cards");
   PETS.forEach(p => petBox.appendChild(petCard(p)));
+  const xs = document.createElement("section");
+  xs.className = "group"; xs.dataset.group = "extras";
+  xs.innerHTML = `<h2>Екстри <small>удобства в играта · без pay-to-win</small></h2><div class="cards" id="extra-cards"></div>`;
+  sec.after(xs);
+  const exBox = xs.querySelector("#extra-cards");
+  EXTRAS.forEach(p => { const c = petCard(p); const sm = c.querySelector(".price small"); if (sm) sm.textContent = p.note; exBox.appendChild(c); });
 }
 
 /* ---------- categories ---------- */
@@ -736,12 +760,13 @@ document.querySelectorAll("[data-cat]").forEach(b => b.addEventListener("click",
 
 /* ---------- cart ---------- */
 const cart = [];
-const find = id => RANKS.find(r => r.id === id) || KEYS.find(k => k.id === id) || PETS.find(p => p.id === id);
+const find = id => RANKS.find(r => r.id === id) || KEYS.find(k => k.id === id) || PETS.find(p => p.id === id) || EXTRAS.find(p => p.id === id);
 function lineFor(id, card) {
   const item = find(id);
   const q = card && card.dataset.q === "3" ? 3 : 1;
-  const isKey = KEYS.includes(item), isPet = PETS.includes(item);
+  const isKey = KEYS.includes(item), isPet = PETS.includes(item), isExtra = EXTRAS.includes(item);
   const pkg = isKey ? PKG[id][q === 3 ? 1 : 0] : PKG[id];
+  if (isExtra) return { id, pkg, name: item.name, note: item.note, price: item.price };
   if (isPet) return { id, pkg, name: item.id === "pet_bundle" ? "Пакет любимци" : `${item.name} (любимец)`, note: "завинаги", price: item.price };
   return { id, pkg, name: isKey ? `${item.name} ключ` : `${item.name} ранг`, note: isKey ? (q === 3 ? "3 ключа" : "1 ключ") : "завинаги", price: q === 3 ? item.pack : item.price };
 }

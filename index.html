@@ -117,6 +117,14 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* ===== boards ===== */
 .boards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (min-width: 1001px) { .boards { grid-template-columns: repeat(6, 1fr); } .boards .board { grid-column: span 2; } .boards .board[data-board="miners"], .boards .board[data-board="clans"] { grid-column: span 3; } }
+.bonus { display: inline-block; font-size: 12px; font-weight: 700; color: #1d1404; background: var(--gold); border-radius: 5px; padding: 2px 7px; }
+.whatsnew { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.wn { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; gap: 6px; }
+.wn h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 20px; color: var(--gold); }
+.wn p { margin: 0; color: var(--muted); font-size: 14px; }
+@media (max-width: 1000px) { .whatsnew { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .whatsnew { grid-template-columns: 1fr; } }
 .board { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
 .board h3 { margin: 0 0 12px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); display: flex; justify-content: space-between; }
 .board h3 span { color: var(--muted); letter-spacing: 0; text-transform: none; }
@@ -133,10 +141,10 @@ h1, h2, h3 { text-wrap: balance; }
 .step b { font-family: var(--display); font-weight: 400; font-size: 26px; color: var(--paper); }
 .step canvas { width: 30px; height: 30px; image-rendering: pixelated; border-radius: 4px; }
 .step span { color: var(--paper); font-size: 13px; }
-.step.p1 { height: 150px; border-color: color-mix(in srgb, var(--gold) 50%, var(--line)); }
+.step.p1 { min-height: 150px; border-color: color-mix(in srgb, var(--gold) 50%, var(--line)); }
 .step.p1 b { color: var(--gold); }
-.step.p2 { height: 118px; }
-.step.p3 { height: 96px; }
+.step.p2 { min-height: 118px; }
+.step.p3 { min-height: 96px; }
 .empty-line { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
 
 /* purchases ticker */
@@ -174,7 +182,8 @@ h1, h2, h3 { text-wrap: balance; }
 .base strong { color: var(--paper); font-weight: 500; margin-right: 6px; }
 .base b { color: var(--paper); font-family: var(--mono); font-size: 13px; }
 .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-#key-cards { grid-template-columns: repeat(2, minmax(0, 380px)); }
+#key-cards { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1000px) { #key-cards { grid-template-columns: repeat(2, 1fr); } }
 .card { position: relative; display: flex; flex-direction: column; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; overflow: hidden; }
 .card::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--tier); }
 .card .tag { position: absolute; top: 14px; right: 14px; font-size: 11px; font-weight: 700; letter-spacing: .08em; padding: 3px 8px; border-radius: 5px; background: var(--raise); color: var(--muted); }
@@ -302,7 +311,7 @@ footer.site .wrap { display: flex; justify-content: space-between; gap: 16px; fl
         <ul class="motd" aria-label="Какво има в сървъра">
           <li>SMP</li><li>PvP</li><li>КЛАНОВЕ</li><li>ИВЕНТИ ВСЕКИ ДЕН</li>
         </ul>
-        <p class="lede">Survival, в който ранговете се изкарват с игра: куестове, изиграно време и изкопани блокове. Влез, вземи си парцел със златна лопата и започни революцията.</p>
+        <p class="lede">Survival с рангове за игра, Gems, любимци и ивенти всеки ден. Ключ за всички на всеки час, метеорит два пъти на ден и бос в събота. Влез, вземи си парцел със златна лопата и започни революцията.</p>
       </div>
 
       <div class="status" aria-label="Как да влезеш">
@@ -320,7 +329,7 @@ footer.site .wrap { display: flex; justify-content: space-between; gap: 16px; fl
         <div class="facts">
           <div class="fact"><b class="num">150</b><span>слота</span></div>
           <div class="fact"><b class="num">15</b><span>куеста</span></div>
-          <div class="fact"><b class="num">4</b><span>ранга за игра</span></div>
+          <div class="fact"><b class="num">6</b><span>ранга за игра</span></div>
         </div>
         <a class="live-link" href="https://mcsrvstat.us/server/play.revolutionz.eu">Виж кой е онлайн в момента ↗</a>
       </div>
@@ -332,7 +341,7 @@ footer.site .wrap { display: flex; justify-content: space-between; gap: 16px; fl
       <a class="tile big" href="#store">
         <canvas class="ico" width="12" height="12" data-icon="chest" aria-hidden="true"></canvas>
         <h3>Магазин</h3>
-        <p>Рангове, ключове, любимци и екстри. Conqueror ключът се печели само в играта.</p>
+        <p>Рангове, Gems, пари, любимци, ключове и екстри.</p>
       </a>
       <a class="tile vote" href="#vote">
         <canvas class="ico" width="12" height="12" data-icon="star" aria-hidden="true"></canvas>
@@ -354,9 +363,21 @@ footer.site .wrap { display: flex; justify-content: space-between; gap: 16px; fl
 
   <section class="sec">
     <div class="wrap">
+      <div class="sec-head"><h2>Ново в сървъра</h2></div>
+      <div class="whatsnew">
+        <div class="wn"><h3>💎 Gems</h3><p>Нова валута. Печелиш я с гласуване, дневни награди, trivia, KOTH и всеки час игра.</p></div>
+        <div class="wn"><h3>◆ Gem Trader</h3><p>NPC на спавна: с Gems купуваш любимци, тагове, рангове, спаунери, ефекти и ключове.</p></div>
+        <div class="wn"><h3>🔑 Keyall</h3><p>На всеки кръгъл час всички онлайн получават Vote ключ. Таймерът е в таблото.</p></div>
+        <div class="wn"><h3>✨ Ефекти</h3><p>Огнен ореол, крила, сърца, нотки и още. Пускаш ги с /pp, махаш ги с /pp reset.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
       <div class="sec-head">
         <h2>Класации <i>/</i> най-добрите</h2>
-        <span class="note" id="boards-note">Сезон 1 започва от нула · класациите се пълнят с първите гласове, покупки и битки</span>
+        <span class="note" id="boards-note">Истински данни от сървъра · обновено на 28.11.2026</span>
       </div>
       <div class="boards">
         <div class="board" data-board="voters">
@@ -373,6 +394,17 @@ footer.site .wrap { display: flex; justify-content: space-between; gap: 16px; fl
           <h3>Топ убийци <span>PvP</span></h3>
           <div class="podium" data-podium></div>
           <p class="empty-line">Още няма PvP убийства. Първата кръв е твоя.</p>
+        </div>
+        <div class="board" data-board="miners">
+          <h3>Топ копачи <span>Мината · този месец</span></h3>
+          <div class="podium" data-podium></div>
+          <p class="empty-line">Още няма изкопани руди този месец.</p>
+        </div>
+        <div class="board" data-board="clans">
+          <h3>Топ кланове <span>кланови точки · този месец</span></h3>
+          <div class="podium" data-podium></div>
+          <p class="empty-line">Още няма кланове. Направи първия с /clan create.</p>
+          <p class="note" style="margin:10px 0 0">Сезонът започва на 1 декември. Точки: убийство +2 · KOTH +25 · банка +1 на $10 000. Топ 3 клана печелят 3000/2000/1000 Gems за всеки член.</p>
         </div>
       </div>
     </div>
@@ -415,6 +447,8 @@ footer.site .wrap { display: flex; justify-content: space-between; gap: 16px; fl
         <button type="button" aria-pressed="false" data-cat="keys">Ключове</button>
         <button type="button" aria-pressed="false" data-cat="pets">Любимци</button>
         <button type="button" aria-pressed="false" data-cat="extras">Екстри</button>
+        <button type="button" aria-pressed="false" data-cat="gems">💎 Gems</button>
+        <button type="button" aria-pressed="false" data-cat="money">💰 Пари</button>
       </div>
     </div>
 
@@ -500,27 +534,31 @@ const RANKS = [
   { id: "artisan", name: "Artisan", tier: "--artisan", crown: "#1abc9c", price: 7.49, tag: "РАНГ I",
     desc: "Първата стъпка над Vagabond.",
     perks: ["Всичко от Vagabond", "<b>/ec</b> – ендър сандък навсякъде", "<b>/craft</b> – работна маса навсякъде", "<b>2</b> home-а", "Кит <b>Artisan</b>", "До <b>3</b> професии в Jobs", "Роля Artisan в Discord"],
-    reqs: ["10 ч", "30 куест т.", "4 000 блока", "$25 000"] },
+    reqs: ["1 500 ◆ Gems"] },
   { id: "vanguard", name: "Vanguard", tier: "--vanguard", crown: "#e3a21a", price: 12.49, tag: "РАНГ II",
     desc: "Поправяш и се храниш, без да се прибираш.",
     perks: ["Всичко от Artisan", "<b>/repair</b> – поправя предмета в ръката", "<b>/feed</b> – засища глада", "<b>/anvil</b> – наковалня навсякъде", "<b>3</b> home-а", "<b>2</b> лични сандъка (<b>/pv</b>)", "Кит <b>Vanguard</b>", "До <b>4</b> професии в Jobs", "Роля Vanguard в Discord"],
-    reqs: ["35 ч", "100 куест т.", "15 000 блока", "$75 000"] },
+    reqs: ["3 500 ◆ Gems"] },
   { id: "patrician", name: "Patrician", tier: "--patrician", crown: "#e91e63", price: 19.99, tag: "РАНГ III",
     desc: "Тук идва летенето.",
     perks: ["Всичко от Vanguard", "<b>/fly</b> – летене в survival", "<b>/back</b> – връща те на последното място", "<b>/grindstone</b> – точило навсякъде", "<b>5</b> home-а", "<b>3</b> лични сандъка (<b>/pv</b>)", "Кит <b>Patrician</b>", "До <b>5</b> професии в Jobs", "Роля Patrician в Discord"],
-    reqs: ["80 ч", "250 куест т.", "30 000 блока", "$150 000"] },
+    reqs: ["7 000 ◆ Gems"] },
   { id: "mythic", name: "Mythic", tier: "--mythic", crown: "#9b59b6", price: 34.99, tag: "НАЙ-ВИСОК", hot: true,
     desc: "Върхът на Revolution Z.",
     perks: ["Всичко от Patrician (вкл. /fly)", "<b>/nick</b> – собствено име в чата", "<b>/hat</b> – слагаш всеки блок на главата", "<b>10</b> home-а", "<b>4</b> лични сандъка (<b>/pv</b>)", "Кит <b>Mythic</b>", "До <b>6</b> професии в Jobs", "Роля Mythic в Discord"],
-    reqs: ["150 ч", "500 куест т.", "60 000 блока", "$300 000"] }
+    reqs: ["14 000 ◆ Gems"] }
 ];
 const KEYS = [
+  { id: "mina", name: "Мина", tier: "--muted", color: "#9aa3ab", price: 1.49, pack: 3.49,
+    desc: "Руди, кирки с ефикасност, диаманти и злато." },
   { id: "nature", name: "Nature", tier: "--artisan", color: "#3fa34d", price: 1.50, pack: 4.00,
     desc: "Дървета, руди, sniffer яйце, златни ябълки." },
   { id: "inferno", name: "Inferno", tier: "--blood", color: "#e2562a", price: 2.50, pack: 6.00,
     desc: "Blaze, netherite scrap, шаблон за netherite." },
   { id: "legendary", name: "Legendary", tier: "--gold", color: "#f2b632", price: 9.00, pack: 22.00, legend: true,
     desc: "Най-рядката кутия: легендарни оръжия, диамантени сетове, любимци и тагове." },
+  { id: "conqueror", name: "Conqueror", tier: "--vanguard", color: "#d9b23a", price: 3.99, pack: 9.49,
+    desc: "Emperor's и King's броня, elytra, dragon egg." },
   /* Conqueror и Legendary – временно не се продават (само в играта)
   { id: "conqueror", name: "Conqueror", tier: "--vanguard", color: "#d9b23a", price: 5.00, pack: 12.00,
     desc: "Emperor's и King's броня, elytra, dragon egg." },
@@ -563,7 +601,18 @@ const PET_ICONS = {
   phoenix: { rows: ["O....YY....O","OO..YYYY..OO",".OO.YRRY.OO.",".OOORRRROOO.","..ORRRRRRO..","...RRRRRR...","....RRRR....","....ORRO....","...O.YY.O...","..O..YY..O..",".....Y.Y....","............"], pal: { R: "#e0392b", O: "#f07a26", Y: "#f2b632" } },
   bundle: { rows: [".....YY.....",".....YY.....","....YYYY....","YYYYYYYYYYYY",".YYYYYYYYYY.","..YYYYYYYY..","...YYYYYY...","..YYYYYYYY..","..YYY..YYY..",".YYY....YYY.",".YY......YY.","............"], pal: { Y: "#f2b632" } }
 };
-const PKG = { pet_dolphin: 7825769, pet_phoenix: 7825771, pet_bundle: 7825875, legendary: [7825763, 7825764], fly30: 7825765, gobslot: 7825766, customtag: 7825768, artisan: 7810571, vanguard: 7810573, patrician: 7810577, mythic: 7810579, nature: [7810587, 7810588], inferno: [7810589, 7810593] };
+const PKG = { pet_dolphin: 7825769, pet_phoenix: 7825771, pet_bundle: 7825875, legendary: [7825763, 7825764], fly30: 7825765, gobslot: 7825766, customtag: 7825768, artisan: 7810571, vanguard: 7810573, patrician: 7810577, mythic: 7810579, nature: [7810587, 7810588], inferno: [7810589, 7810593], mina: [null, null], conqueror: [null, null] };
+const GEMS = [
+  { id: "gems_500", amount: "500", price: 2.99, bonus: "" },
+  { id: "gems_1200", amount: "1 200", price: 5.99, bonus: "+20% бонус" },
+  { id: "gems_2500", amount: "2 500", price: 9.99, bonus: "+25% бонус" },
+  { id: "gems_6000", amount: "6 000", price: 19.99, bonus: "+50% бонус", hot: true }
+];
+const MONEY = [
+  { id: "money_1m", amount: "1 000 000", price: 3.50, bonus: "" },
+  { id: "money_3m", amount: "3 000 000", price: 8.99, bonus: "спестяваш 14%" },
+  { id: "money_10m", amount: "10 000 000", price: 24.99, bonus: "спестяваш 29%", hot: true }
+];
 
 const euro = n => "€" + n.toFixed(2);
 
@@ -634,8 +683,14 @@ document.querySelectorAll("canvas[data-face]").forEach(drawFace);
 /* ---------- leaderboards ----------
    LIVE is filled from the server when the site is connected to it.
    Each entry: { name, value }. Empty lists show free podium places. */
-const LIVE = { voters: [], donors: [], killers: [] };
-const UNITS = { voters: "гласа", donors: "", killers: "убийства" };
+const LIVE = {
+  voters: [{ name: "F1reFox72", value: 36 }, { name: "zdr", value: 9 }, { name: "lldoggy7", value: 8 }],
+  donors: [],
+  killers: [{ name: "zdr", value: 7 }, { name: "lldoggy7", value: 4 }, { name: "andji", value: 2 }],
+  miners: [{ name: "zdr", value: "2 210" }, { name: "andji", value: "1 855" }],
+  clans: [{ name: "TheoBalders", value: 0 }, { name: "zdr", value: 0 }]
+};
+const UNITS = { voters: "гласа", donors: "", killers: "убийства", miners: "руди", clans: "т." };
 function renderBoards() {
   document.querySelectorAll("[data-board]").forEach(b => {
     const list = LIVE[b.dataset.board] || [];
@@ -669,7 +724,7 @@ function rankCard(r) {
     <p class="desc">${r.desc}</p>
     <ul class="perks">${r.perks.map((p, i) => `<li${i > 3 ? ' class="more"' : ""}><span>${p}</span></li>`).join("")}</ul>
     ${r.perks.length > 4 ? `<button class="toggle" type="button" aria-expanded="false">Виж всички ${r.perks.length} предимства</button>` : ""}
-    <div class="earn"><span>Или го изкарай в играта:</span><div class="reqs">${r.reqs.map(q => `<span>${q}</span>`).join("")}</div></div>
+    <div class="earn"><span>Или го купи с Gems при Gem Trader:</span><div class="reqs">${r.reqs.map(q => `<span>${q}</span>`).join("")}</div></div>
     <div class="price-row">
       <div class="price num">${euro(r.price)}<small>завинаги</small></div>
       <div class="buy">
@@ -750,6 +805,37 @@ function petCard(p) {
   sec.after(xs);
   const exBox = xs.querySelector("#extra-cards");
   EXTRAS.forEach(p => { const c = petCard(p); const sm = c.querySelector(".price small"); if (sm) sm.textContent = p.note; exBox.appendChild(c); });
+  const gemIcon = { rows: ["............","...MMMMMM...","..MWWMMMMQ..",".MWWMMMMMQQ.",".MMMMMMMMMQ.",".QMMMMMMMQQ.","..QMMMMMQQ..","...QMMMQQ...","....QMQQ....",".....QQ.....","............","............"], pal: { M: "#e9358a", W: "#ffc0dc", Q: "#a0185e" } };
+  const coinIcon = { rows: ["............","....YYYY....","..YYOOOOYY..",".YYOYYYYOYY.",".YOYY$$YYOY.",".YOY$YYYYOY.",".YOYY$$YYOY.",".YOYYYY$YOY.",".YYOY$$YOYY.","..YYOOOOYY..","....YYYY....","............"], pal: { Y: "#f2b632", O: "#b47a12", "$": "#3fa34d" } };
+  function simpleCard(x, kind) {
+    const el = document.createElement("article");
+    el.className = "card" + (x.hot ? " legend" : "");
+    el.style.setProperty("--tier", kind === "gems" ? "var(--patrician)" : "var(--gold)");
+    el.innerHTML = `
+      <span class="tag${x.hot ? " hot" : ""}">${x.hot ? "НАЙ-ИЗГОДНО" : (kind === "gems" ? "GEMS" : "ПАРИ")}</span>
+      <canvas class="ico" width="12" height="12" aria-hidden="true"></canvas>
+      <h3>${kind === "gems" ? x.amount + " ◆" : "$" + x.amount}</h3>
+      <p class="desc">${kind === "gems" ? "Харчиш ги при Gem Trader на спавна." : "Пари в играта, идват веднага на акаунта ти."}</p>
+      ${x.bonus ? `<div><span class="bonus">${x.bonus}</span></div>` : ""}
+      <div class="price-row">
+        <div class="price num">${euro(x.price)}</div>
+        <div class="buy">
+          <button class="btn btn-line btn-sm" type="button" data-add="${x.id}">В количката</button>
+          <button class="btn btn-red btn-sm" type="button" data-now="${x.id}">Купи сега</button>
+        </div>
+      </div>`;
+    const ic = kind === "gems" ? gemIcon : coinIcon;
+    paint(el.querySelector("canvas"), ic.rows, ic.pal);
+    return el;
+  }
+  let after = xs;
+  [["gems", "💎 Gems", "харчиш ги при Gem Trader · идват веднага", GEMS], ["money", "💰 Пари", "пари в играта · идват веднага", MONEY]].forEach(([kind, title, sub, list]) => {
+    const s2 = document.createElement("section");
+    s2.className = "group"; s2.dataset.group = kind;
+    s2.innerHTML = `<h2>${title} <small>${sub}</small></h2><div class="cards"></div>`;
+    after.after(s2); after = s2;
+    list.forEach(x => s2.querySelector(".cards").appendChild(simpleCard(x, kind)));
+  });
 }
 
 /* ---------- categories ---------- */
@@ -760,11 +846,13 @@ document.querySelectorAll("[data-cat]").forEach(b => b.addEventListener("click",
 
 /* ---------- cart ---------- */
 const cart = [];
-const find = id => RANKS.find(r => r.id === id) || KEYS.find(k => k.id === id) || PETS.find(p => p.id === id) || EXTRAS.find(p => p.id === id);
+const find = id => RANKS.find(r => r.id === id) || KEYS.find(k => k.id === id) || PETS.find(p => p.id === id) || EXTRAS.find(p => p.id === id) || GEMS.find(g => g.id === id) || MONEY.find(m => m.id === id);
 function lineFor(id, card) {
   const item = find(id);
   const q = card && card.dataset.q === "3" ? 3 : 1;
   const isKey = KEYS.includes(item), isPet = PETS.includes(item), isExtra = EXTRAS.includes(item);
+  if (GEMS.includes(item)) return { id, pkg: null, name: `${item.amount} Gems`, note: item.bonus || "Gems", price: item.price };
+  if (MONEY.includes(item)) return { id, pkg: null, name: `$${item.amount}`, note: "пари в играта", price: item.price };
   const pkg = isKey ? PKG[id][q === 3 ? 1 : 0] : PKG[id];
   if (isExtra) return { id, pkg, name: item.name, note: item.note, price: item.price };
   if (isPet) return { id, pkg, name: item.id === "pet_bundle" ? "Пакет любимци" : `${item.name} (любимец)`, note: "завинаги", price: item.price };

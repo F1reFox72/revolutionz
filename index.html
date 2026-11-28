@@ -601,7 +601,7 @@ const PET_ICONS = {
   phoenix: { rows: ["O....YY....O","OO..YYYY..OO",".OO.YRRY.OO.",".OOORRRROOO.","..ORRRRRRO..","...RRRRRR...","....RRRR....","....ORRO....","...O.YY.O...","..O..YY..O..",".....Y.Y....","............"], pal: { R: "#e0392b", O: "#f07a26", Y: "#f2b632" } },
   bundle: { rows: [".....YY.....",".....YY.....","....YYYY....","YYYYYYYYYYYY",".YYYYYYYYYY.","..YYYYYYYY..","...YYYYYY...","..YYYYYYYY..","..YYY..YYY..",".YYY....YYY.",".YY......YY.","............"], pal: { Y: "#f2b632" } }
 };
-const PKG = { pet_dolphin: 7825769, pet_phoenix: 7825771, pet_bundle: 7825875, legendary: [7825763, 7825764], fly30: 7825765, gobslot: 7825766, customtag: 7825768, artisan: 7810571, vanguard: 7810573, patrician: 7810577, mythic: 7810579, nature: [7810587, 7810588], inferno: [7810589, 7810593], mina: [null, null], conqueror: [null, null] };
+const PKG = { pet_dolphin: 7825769, pet_phoenix: 7825771, pet_bundle: 7825875, legendary: [7825763, 7825764], fly30: 7825765, gobslot: 7825766, customtag: 7825768, artisan: 7810571, vanguard: 7810573, patrician: 7810577, mythic: 7810579, nature: [7810587, 7810588], inferno: [7810589, 7810593], mina: [null, null], conqueror: [null, null], gems_500: 7841925, gems_1200: 7841926, gems_2500: 7841929, gems_6000: 7841932, money_1m: 7841934, money_3m: 7841936, money_10m: 7841937 };
 const GEMS = [
   { id: "gems_500", amount: "500", price: 2.99, bonus: "" },
   { id: "gems_1200", amount: "1 200", price: 5.99, bonus: "+20% бонус" },
@@ -851,8 +851,8 @@ function lineFor(id, card) {
   const item = find(id);
   const q = card && card.dataset.q === "3" ? 3 : 1;
   const isKey = KEYS.includes(item), isPet = PETS.includes(item), isExtra = EXTRAS.includes(item);
-  if (GEMS.includes(item)) return { id, pkg: null, name: `${item.amount} Gems`, note: item.bonus || "Gems", price: item.price };
-  if (MONEY.includes(item)) return { id, pkg: null, name: `$${item.amount}`, note: "пари в играта", price: item.price };
+  if (GEMS.includes(item)) return { id, pkg: PKG[id], name: `${item.amount} Gems`, note: item.bonus || "Gems", price: item.price };
+  if (MONEY.includes(item)) return { id, pkg: PKG[id], name: `$${item.amount}`, note: "пари в играта", price: item.price };
   const pkg = isKey ? PKG[id][q === 3 ? 1 : 0] : PKG[id];
   if (isExtra) return { id, pkg, name: item.name, note: item.note, price: item.price };
   if (isPet) return { id, pkg, name: item.id === "pet_bundle" ? "Пакет любимци" : `${item.name} (любимец)`, note: "завинаги", price: item.price };

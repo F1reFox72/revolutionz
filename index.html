@@ -261,7 +261,7 @@ body { background: #0c111c radial-gradient(1200px 700px at 50% 0, #1a2236 0, #0c
 .btn-gold { background: linear-gradient(180deg,#ffd257,#f5a90f); box-shadow: 0 3px 0 #a76c00; }
 
 .hero { padding: 0; border: 0; background: #0c111c; min-height: 640px; display: flex; align-items: flex-end; }
-.hero::before { content: ""; position: absolute; inset: 0; background: url("bg.jpg") center 40%/cover no-repeat; }
+.hero::before { content: ""; position: absolute; inset: 0; background: url("bg.jpg") center 45%/cover no-repeat; }
 .hero::after { content: ""; position: absolute; inset: 0; right: auto; top: 0; width: 100%; font: inherit; background: linear-gradient(180deg, rgba(12,17,28,.15) 0%, rgba(12,17,28,0) 35%, rgba(12,17,28,.55) 72%, #0c111c 100%); }
 .hero-in { z-index: 1; grid-template-columns: 1.35fr 1fr; align-items: end; gap: 20px; padding: 260px 0 28px; width: 100%; }
 .brand.glass { padding: 26px 28px; gap: 14px; }
@@ -334,6 +334,23 @@ input, select, textarea { background: rgba(255,255,255,.06); color: #fff; border
 .btn-tier { background: var(--tier); color: #fff; box-shadow: 0 3px 0 color-mix(in srgb, var(--tier) 60%, #000), 0 0 22px -6px var(--tier); }
 .btn-tier:hover { filter: brightness(1.08); }
 .card .btn-line { box-shadow: none; }
+
+.card .pic { width: 104px; height: 104px; object-fit: contain; filter: drop-shadow(0 10px 18px rgba(0,0,0,.5)); }
+.h2ico { width: 30px; height: 30px; vertical-align: -5px; }
+.bonus { background: linear-gradient(180deg,#ffc94a,#f0a020); color: #3b2600; }
+.card.legend { background: linear-gradient(180deg, color-mix(in srgb, var(--tier) 16%, rgba(18,24,38,.82)) 0, rgba(18,24,38,.82) 190px); }
+.group.band { position: relative; padding-top: 30px; padding-bottom: 30px; }
+.group.band::before { content: ""; position: absolute; z-index: -1; top: -40px; bottom: -40px; left: calc(50% - 50vw); width: 100vw; pointer-events: none; }
+.group.band-land::before { background: linear-gradient(180deg, #0c111c 0, rgba(12,17,28,.35) 18%, rgba(12,17,28,.5) 60%, #0c111c 100%), url("bg.jpg") center 60%/cover; }
+.group.band-cave::before { background: linear-gradient(180deg, #0c111c 0, rgba(12,17,28,.15) 20%, rgba(12,17,28,.15) 80%, #0c111c 100%), linear-gradient(90deg, rgba(12,17,28,0) 0, rgba(12,17,28,.55) 30%, rgba(12,17,28,.85) 50%, rgba(12,17,28,.55) 70%, rgba(12,17,28,0) 100%), url("cave.jpg") center/cover; }
+#view-store > .wrap { isolation: isolate; }
+.earned-only { color: #b5bfd1; } .chip { background: rgba(255,255,255,.08); color: #e6ebf3; border-color: rgba(255,255,255,.14); }
+
+footer.site { background: #080c15; color: #8f9ab0; border-top: 1px solid rgba(255,255,255,.08); }
+footer.site a { color: #ffd257; }
+@media (min-width: 761px) { .band-cave h2 { justify-content: center; } #extra-cards { grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: center; } }
+
+@media (max-width: 760px) { .hero::before { bottom: auto; height: 520px; background-position: 50% 60%; } .hero::after { background: linear-gradient(180deg, rgba(12,17,28,0) 0, rgba(12,17,28,0) 240px, rgba(12,17,28,.7) 420px, #0c111c 520px); } .hero-in { padding-top: 220px; } }
 </style>
 </head>
 <body>
@@ -454,7 +471,7 @@ input, select, textarea { background: rgba(255,255,255,.06); color: #fff; border
       <div class="cards" id="rank-cards"></div>
     </section>
 
-    <section class="group" data-group="keys">
+    <section class="group band band-land" data-group="keys">
       <h2>Ключове за кутии <small>отварят се на спавна</small></h2>
       <div class="cards" id="key-cards"></div>
       <div class="earned-only">Не се продават, само в играта:
@@ -707,7 +724,7 @@ function keyCard(k) {
   el.style.setProperty("--tier", `var(${k.tier})`);
   el.innerHTML = `
     <span class="tag${k.legend ? " hot" : ""}">${k.legend ? "МНОГО РЯДЪК ДРОП" : "КЛЮЧ"}</span>
-    <canvas class="ico" width="12" height="12" aria-hidden="true"></canvas>
+    <img class="ico pic" src="img/key_${k.id}.png" alt="">
     <h3>${k.name}</h3>
     <p class="desc">${k.desc}</p>
     ${k.pack ? `<div class="qty" role="group" aria-label="Брой"><button type="button" aria-pressed="true" data-q="1">1 ключ</button><button type="button" aria-pressed="false" data-q="3">3 ключа</button></div>` : ""}
@@ -718,7 +735,6 @@ function keyCard(k) {
         <button class="btn btn-red btn-sm" type="button" data-now="${k.id}">Купи сега</button>
       </div>
     </div>`;
-  paint(el.querySelector("canvas"), KEY, { X: k.color, W: "#ffffff" });
   el.dataset.q = "1";
   el.querySelectorAll("[data-q]").forEach(b => b.addEventListener("click", () => {
     el.dataset.q = b.dataset.q;
@@ -740,7 +756,7 @@ function petCard(p) {
   el.style.setProperty("--tier", `var(${p.tier})`);
   el.innerHTML = `
     <span class="tag${p.hot ? " hot" : ""}">${p.tag}</span>
-    <canvas class="ico" width="12" height="12" aria-hidden="true"></canvas>
+    <img class="ico pic" src="img/ex_${p.id}.png" alt="">
     <h3>${p.name}</h3>
     <p class="desc">${p.desc}</p>
     <ul class="perks">${p.perks.map(x => `<li><span>${x}</span></li>`).join("")}</ul>
@@ -751,8 +767,6 @@ function petCard(p) {
         <button class="btn btn-red btn-sm" type="button" data-now="${p.id}">Купи сега</button>
       </div>
     </div>`;
-  const ic = PET_ICONS[p.icon];
-  paint(el.querySelector("canvas"), ic.rows, ic.pal);
   return el;
 }
 {
@@ -764,7 +778,7 @@ function petCard(p) {
   const petBox = sec.querySelector("#pet-cards");
   PETS.forEach(p => petBox.appendChild(petCard(p))); sec.hidden = true; sec.dataset.group = "none";
   const xs = document.createElement("section");
-  xs.className = "group"; xs.dataset.group = "extras";
+  xs.className = "group band band-cave"; xs.dataset.group = "extras";
   xs.innerHTML = `<h2>Екстри <small>удобства в играта · без pay-to-win</small></h2><div class="cards" id="extra-cards"></div>`;
   sec.after(xs);
   const exBox = xs.querySelector("#extra-cards");
@@ -777,7 +791,7 @@ function petCard(p) {
     el.style.setProperty("--tier", kind === "gems" ? "var(--patrician)" : "var(--gold)");
     el.innerHTML = `
       <span class="tag${x.hot ? " hot" : ""}">${x.hot ? "НАЙ-ИЗГОДНО" : (kind === "gems" ? "COINS" : "ПАРИ")}</span>
-      <canvas class="ico" width="12" height="12" aria-hidden="true"></canvas>
+      <img class="ico pic" src="img/coins_${x.id}.png" alt="">
       <h3>${kind === "gems" ? x.amount + " Coins" : "$" + x.amount}</h3>
       <p class="desc">${kind === "gems" ? "Харчиш ги в /coinshop: ключове, скинове, козметика." : "Пари в играта, идват веднага на акаунта ти."}</p>
       ${x.bonus ? `<div><span class="bonus">${x.bonus}</span></div>` : ""}
@@ -788,12 +802,10 @@ function petCard(p) {
           <button class="btn btn-red btn-sm" type="button" data-now="${x.id}">Купи сега</button>
         </div>
       </div>`;
-    const ic = coinIcon;
-    paint(el.querySelector("canvas"), ic.rows, ic.pal);
     return el;
   }
   let after = xs;
-  [["gems", "🪙 Coins", "за /coinshop, идват веднага", GEMS]].forEach(([kind, title, sub, list]) => {
+  [["gems", "<img class=\"h2ico\" src=\"img/coin.png\" alt=\"\"> Coins", "за /coinshop, идват веднага", GEMS]].forEach(([kind, title, sub, list]) => {
     const s2 = document.createElement("section");
     s2.className = "group"; s2.dataset.group = kind;
     s2.innerHTML = `<h2>${title} <small>${sub}</small></h2><div class="cards"></div>`;

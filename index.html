@@ -32,7 +32,7 @@
   --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
   --artisan: #12a58a;
   --vanguard: #d8900c;
-  --patrician: #e0336f;
+  --patrician: #ef3b4f;
   --mythic: #8e4fc4;
   color-scheme: light;
 }
@@ -115,7 +115,7 @@ h1, h2, h3 { text-wrap: balance; }
 .tile:hover { transform: translateY(-2px); box-shadow: 0 20px 36px -22px rgba(16,38,63,.45); }
 .tile h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 21px; }
 .tile p { margin: 0; font-size: 15px; color: var(--muted); }
-.tile .ico { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; image-rendering: pixelated; }
+.tile .ico { position: absolute; top: 12px; right: 14px; width: 58px; height: 58px; object-fit: contain; }
 .tile.big { grid-column: span 2; grid-row: span 2; background: linear-gradient(160deg, #fff6d9, #fff 60%); border-color: #f3dc98; box-shadow: 0 14px 30px -22px rgba(16,38,63,.35); }
 .tile.big h3 { font-size: 42px; }
 .tile.big p { font-size: 17px; max-width: 34ch; }
@@ -247,6 +247,93 @@ footer.site .wrap { display: flex; justify-content: space-between; gap: 16px; fl
   .isle { animation: none; }
   .tile, .btn { transition: none; }
 }
+
+/* ===== dark glass theme ===== */
+:root { --ink:#f1f4fa; --paper:#f1f4fa; --muted:#a9b3c7; --panel:rgba(22,28,44,.62); --raise:rgba(255,255,255,.06); --line:rgba(255,255,255,.12); --edge:rgba(255,255,255,.2); --glass:rgba(18,24,38,.58); color-scheme: dark; }
+body { background: #0c111c radial-gradient(1200px 700px at 50% 0, #1a2236 0, #0c111c 70%) fixed; color: var(--ink); }
+.glass { background: var(--glass); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); border: 1px solid rgba(255,255,255,.13); border-radius: 18px; box-shadow: 0 24px 60px -30px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.08); }
+.top { background: rgba(12,17,28,.72); border-bottom: 1px solid rgba(255,255,255,.08); }
+.logo { color: #fff; } .logo span { color: #fff; }
+.tabs a { color: #c3cbdb; } .tabs a:hover { color: #fff; background: rgba(255,255,255,.07); }
+.tabs a[aria-current="page"] { background: rgba(255,255,255,.14); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
+.btn-line { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.16); box-shadow: none; }
+.btn-line:hover { background: rgba(255,255,255,.14); }
+.btn-gold { background: linear-gradient(180deg,#ffd257,#f5a90f); box-shadow: 0 3px 0 #a76c00; }
+
+.hero { padding: 0; border: 0; background: #0c111c; min-height: 640px; display: flex; align-items: flex-end; }
+.hero::before { content: ""; position: absolute; inset: 0; background: url("bg.jpg") center 40%/cover no-repeat; }
+.hero::after { content: ""; position: absolute; inset: 0; right: auto; top: 0; width: 100%; font: inherit; background: linear-gradient(180deg, rgba(12,17,28,.15) 0%, rgba(12,17,28,0) 35%, rgba(12,17,28,.55) 72%, #0c111c 100%); }
+.hero-in { z-index: 1; grid-template-columns: 1.35fr 1fr; align-items: end; gap: 20px; padding: 260px 0 28px; width: 100%; }
+.brand.glass { padding: 26px 28px; gap: 14px; }
+.word { gap: 0; } .word img { display: none; }
+.word span { color: #fff; font-size: clamp(34px, 5vw, 64px); text-shadow: 0 4px 24px rgba(0,0,0,.45); }
+.season { color: #ffd98a; background: rgba(255,170,40,.16); border: 1px solid rgba(255,190,90,.4); }
+.hero p.lede { color: #d5dbe7; font-size: 17px; }
+.facts { gap: 10px; flex-wrap: wrap; }
+.fact { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 6px 12px; color: #c5cddb; font-size: 14px; }
+.fact b { color: #fff; font-size: 17px; }
+.hero-card { background: var(--glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.13); box-shadow: 0 24px 60px -30px rgba(0,0,0,.8); }
+.hero-card h2 { color: #fff; }
+.addr { background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.1); }
+.addr .k { color: #9aa6bc; } .addr code { color: #fff; }
+.live-link { color: #8fc2ff; }
+
+.hub { padding-top: 24px; }
+.tile { background: var(--panel); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.1); color: #fff; box-shadow: 0 20px 40px -28px rgba(0,0,0,.9); }
+.tile:hover { border-color: rgba(255,255,255,.22); box-shadow: 0 24px 46px -26px rgba(0,0,0,.95); }
+.tile p { color: var(--muted); }
+.tile.big { background: radial-gradient(420px 260px at 75% 30%, rgba(255,176,46,.22), transparent 70%), var(--panel); border-color: rgba(255,190,90,.25); }
+.tile.big .ico { width: 170px; height: 170px; top: 22px; right: 36px; image-rendering: auto; filter: drop-shadow(0 10px 24px rgba(255,170,40,.45)); }
+.tile.vote { background: linear-gradient(135deg, rgba(255,200,60,.12), rgba(160,90,255,.10)), var(--panel); border-color: rgba(255,205,90,.45); box-shadow: 0 0 0 1px rgba(255,205,90,.12), 0 0 34px -10px rgba(255,190,60,.45); }
+.tile.vote .ico { filter: drop-shadow(0 0 12px rgba(255,210,70,.7)); }
+.tile.dc .ico { filter: drop-shadow(0 0 10px rgba(88,101,242,.7)); }
+.sec-head h2 { color: #fff; }
+.note { color: var(--muted); }
+.wn { position: relative; background: var(--panel); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 20px 40px -28px rgba(0,0,0,.9); padding-top: 18px; min-height: 170px; }
+.wn h3 { color: #fff; margin-top: 4px; max-width: 70%; }
+.wn p { color: var(--muted); }
+.pill { justify-self: start; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; color: #fff; background: var(--c); box-shadow: 0 0 16px -4px var(--c); }
+.wn .big-ico { position: absolute; top: 12px; right: 12px; width: 76px; height: 76px; object-fit: contain; filter: drop-shadow(0 6px 14px rgba(0,0,0,.5)); }
+.wn.c1 { border-color: rgba(229,72,77,.35); } .wn.c2 { border-color: rgba(18,180,170,.35); } .wn.c3 { border-color: rgba(160,90,255,.35); } .wn.c4 { border-color: rgba(245,180,30,.4); }
+.vote-card { background: var(--panel); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 20px 40px -28px rgba(0,0,0,.9); }
+.vote-card p { color: var(--muted); }
+.cats button { background: rgba(255,255,255,.06); color: #c5cddb; border-color: rgba(255,255,255,.12); }
+.cats button[aria-pressed="true"] { background: #fff; color: #10172a; border-color: #fff; }
+.base { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.14); }
+.card { background: var(--panel); border-color: rgba(255,255,255,.1); border-top: 4px solid var(--tier); box-shadow: 0 20px 40px -28px rgba(0,0,0,.9); }
+.card .tag { background: rgba(255,255,255,.1); color: #d0d7e4; }
+.toggle { background: rgba(255,255,255,.06); color: #fff; border-color: rgba(255,255,255,.14); }
+.qty button { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.12); color: #b8c1d2; }
+.qty button[aria-pressed="true"] { background: rgba(255,255,255,.14); color: #fff; }
+input, select, textarea { background: rgba(255,255,255,.06); color: #fff; border-color: rgba(255,255,255,.16); }
+@media (max-width: 1000px) { .hero-in { grid-template-columns: 1fr; padding-top: 200px; } }
+@media (max-width: 640px) { .hero { min-height: 0; } .tile.big .ico { width: 84px; height: 84px; top: 18px; right: 18px; } .word span { font-size: 38px; } }
+@media (prefers-reduced-transparency: reduce) { .glass, .tile, .hero-card { backdrop-filter: none; background: #161d2d; } }
+
+/* store, dark */
+#view-store { position: relative; }
+#view-store::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 760px; background: linear-gradient(180deg, rgba(12,17,28,.25), rgba(12,17,28,.55) 45%, #0c111c 100%), url("bg.jpg") center 35%/cover no-repeat; z-index: 0; pointer-events: none; }
+#view-store > .wrap { position: relative; z-index: 1; }
+.store-head h1 { color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,.5); } .store-head h1 span { color: #ffb02e; }
+.notice { background: rgba(18,24,38,.66); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.12); color: #d7deea; }
+.group h2 { color: #fff; } .group h2 small { color: #b5bfd1; }
+.base { background: rgba(18,24,38,.66); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.12); color: #b5bfd1; }
+.base strong, .base b { color: #fff; }
+:root { --gold: #f5b72a; }
+.card { background: linear-gradient(180deg, color-mix(in srgb, var(--tier) 16%, rgba(18,24,38,.82)) 0, rgba(18,24,38,.82) 190px); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.1); border-top: 4px solid var(--tier); border-radius: 16px; }
+.card .tag { background: color-mix(in srgb, var(--tier) 18%, transparent); color: var(--tier); border: 1px solid color-mix(in srgb, var(--tier) 60%, transparent); }
+.card .tag.hot { background: linear-gradient(180deg,#ffb02e,#e8770e); color: #fff; border-color: #ffb02e; }
+.card .tag.hot::before { content: "👑 "; }
+.card .hero-img { width: 112px; height: 112px; object-fit: contain; margin: 4px 0 -4px; filter: drop-shadow(0 10px 18px rgba(0,0,0,.55)); }
+.card h3 { font-size: 30px; }
+.card .desc { color: #d3dae6; }
+.perks { color: #c9d1de; }
+.perks li::before { border-radius: 2px; }
+.toggle { background: transparent; color: #e6ebf3; border: 1px solid rgba(255,255,255,.2); }
+.price { color: #fff; } .price small { color: #a9b3c7; }
+.btn-tier { background: var(--tier); color: #fff; box-shadow: 0 3px 0 color-mix(in srgb, var(--tier) 60%, #000), 0 0 22px -6px var(--tier); }
+.btn-tier:hover { filter: brightness(1.08); }
+.card .btn-line { box-shadow: none; }
 </style>
 </head>
 <body>
@@ -270,7 +357,7 @@ footer.site .wrap { display: flex; justify-content: space-between; gap: 16px; fl
 <main class="view" id="view-home">
   <section class="hero">
     <div class="wrap hero-in">
-      <div class="brand">
+      <div class="brand glass">
         <span class="season">Сезон 1 е отворен</span>
         <h1 class="word"><img src="zicon.png" alt="" width="64" height="64"><span>REVOLUTION&nbsp;Z</span></h1>
         <p class="lede">Нова карта, всички започват от нулата. Подземия с босове, скинове за инструменти, козметика, battle pass и дневни мисии. Играеш от компютър или от телефон.</p>
@@ -290,22 +377,22 @@ footer.site .wrap { display: flex; justify-content: space-between; gap: 16px; fl
   <div class="wrap">
     <nav class="hub" aria-label="Бърз достъп">
       <a class="tile big" href="#store">
-        <canvas class="ico" width="12" height="12" data-icon="chest" aria-hidden="true"></canvas>
+        <img class="ico" src="img/chest.png" alt="">
         <h3>Магазин</h3>
         <p>Рангове, ключове, Coins и екстри.</p>
       </a>
       <a class="tile vote" href="#vote">
-        <canvas class="ico" width="12" height="12" data-icon="star" aria-hidden="true"></canvas>
+        <img class="ico" src="img/star.png" alt="">
         <h3>Гласувай всеки ден</h3>
         <p>4 сайта, Vote ключ + 5 Coins за всеки глас.</p>
       </a>
-      <a class="tile" href="https://discord.gg/zPWeeXAkJD">
-        <canvas class="ico" width="12" height="12" data-icon="chat" aria-hidden="true"></canvas>
+      <a class="tile dc" href="https://discord.gg/zPWeeXAkJD">
+        <img class="ico" src="img/chat.png" alt="">
         <h3>Discord</h3>
         <p>Новини, тикети, идеи</p>
       </a>
       <a class="tile" href="#rules">
-        <canvas class="ico" width="12" height="12" data-icon="book" aria-hidden="true"></canvas>
+        <img class="ico" src="img/scroll.png" alt="">
         <h3>Правила</h3>
         <p>Прочети преди да влезеш</p>
       </a>
@@ -316,10 +403,10 @@ footer.site .wrap { display: flex; justify-content: space-between; gap: 16px; fl
     <div class="wrap">
       <div class="sec-head"><h2>Ново в сървъра</h2></div>
       <div class="whatsnew">
-        <div class="wn"><h3>⚔ Подземия</h3><p>Две подземия с врати, мобове и босове. Влизаш с приятели и печелиш редки предмети.</p></div>
-        <div class="wn"><h3>⛏ Скинове за инструменти</h3><p>Нов вид на кирката, меча и брадвата. Купуваш ги с Coins от /skins.</p></div>
-        <div class="wn"><h3>✨ Козметика и battle pass</h3><p>Шапки, крила, частици и любимци. Battle pass с награди за всяко ниво.</p></div>
-        <div class="wn"><h3>🪙 Coins</h3><p>Валута за ключове, скинове и козметика. Печелиш я с гласуване и мисии.</p></div>
+        <div class="wn c1"><span class="pill" style="--c:#e5484d">Подземия</span><img class="big-ico" src="img/dungeon.png" alt=""><h3>Подземия</h3><p>Две подземия с врати, мобове и босове. Влизаш с приятели и печелиш редки предмети.</p></div>
+        <div class="wn c2"><span class="pill" style="--c:#12a99f">Скинове</span><img class="big-ico" src="img/sword.png" alt=""><h3>Скинове за инструменти</h3><p>Нов вид на кирката, меча и брадвата. Купуваш ги с Coins от /skins.</p></div>
+        <div class="wn c3"><span class="pill" style="--c:#8b5cf6">Козметика</span><img class="big-ico" src="img/gift.png" alt=""><h3>Козметика и battle pass</h3><p>Шапки, крила, частици и любимци. Battle pass с награди за всяко ниво.</p></div>
+        <div class="wn c4"><span class="pill" style="--c:#e9a30c">Валута</span><img class="big-ico" src="img/coin.png" alt=""><h3>Coins</h3><p>Валута за ключове, скинове и козметика. Печелиш я с гласуване и мисии.</p></div>
       </div>
   </section>
 
@@ -598,7 +685,7 @@ function rankCard(r) {
   el.style.setProperty("--tier", `var(${r.tier})`);
   el.innerHTML = `
     <span class="tag${r.hot ? " hot" : ""}">${r.tag}</span>
-    <canvas class="ico minion" width="16" height="16" aria-hidden="true"></canvas>
+    <img class="hero-img" src="img/rank_${r.id}.png" alt="">
     <h3>${r.name}</h3>
     <p class="desc">${r.desc}</p>
     <ul class="perks">${r.perks.map((p, i) => `<li${i > 3 ? ' class="more"' : ""}><span>${p}</span></li>`).join("")}</ul>
@@ -606,11 +693,10 @@ function rankCard(r) {
     <div class="price-row">
       <div class="price num">${euro(r.price)}<small>завинаги</small></div>
       <div class="buy">
-        <button class="btn btn-line btn-sm" type="button" data-add="${r.id}">В количката</button>
-        <button class="btn btn-red btn-sm" type="button" data-now="${r.id}">Купи сега</button>
+        <button class="btn btn-tier btn-sm" type="button" data-add="${r.id}">В количката</button>
+        <button class="btn btn-line btn-sm" type="button" data-now="${r.id}">Купи сега</button>
       </div>
     </div>`;
-  drawMinion(el.querySelector("canvas"), r.id, r.crown);
   const t = el.querySelector(".toggle");
   if (t) t.addEventListener("click", () => { const o = el.classList.toggle("open"); t.setAttribute("aria-expanded", o); t.textContent = o ? "Скрий" : `Виж всички ${r.perks.length} предимства`; });
   return el;
